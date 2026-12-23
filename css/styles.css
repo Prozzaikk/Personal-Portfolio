@@ -218,3 +218,9 @@ h1, h2, h3, .stats b { font-family: 'Russo One', sans-serif; font-weight: 400; }
 
 
 img.mission-photo { height: auto; object-fit: cover; object-position: center; }
+
+.btn.pill:hover {
+  background: linear-gradient(90deg, #e2572b, #e01e55);
+  color: #fff;
+  filter: brightness(1.12);
+}
