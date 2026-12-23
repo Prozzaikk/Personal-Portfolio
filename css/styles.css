@@ -224,3 +224,5 @@ img.mission-photo { height: auto; object-fit: cover; object-position: center; }
   color: #fff;
   filter: brightness(1.12);
 }
+
+.photo-note { text-align: center; font-size: .75rem; opacity: .55; margin-bottom: 2rem; }
