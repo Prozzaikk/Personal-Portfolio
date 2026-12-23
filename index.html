@@ -1,146 +1,292 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Portfolio</title>
-    <link rel="stylesheet" href="./css/styles.css">
-    <script src="https://kit.fontawesome.com/2d7eb0f2be.js" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Фёдор Буричев: сайты, боты и ИТ для бизнеса</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!--<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;600&display=swap" rel="stylesheet">-->
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+  <script>
+    const saved = localStorage.getItem('theme');
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    document.documentElement.dataset.theme = saved || (system.matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="./css/styles.css">
 </head>
-
 <body>
-    <nav class="navbar flex"     id="navbar">
-        <img id="personal-photo" src="./images/photo_2023-09-13_15-06-50.jpg" alt="my personal photo">
-        <ul class="list flex">
-            <li class="about"><a href="#welcome-section" class="nav-link">About</a></li>
-            <li class="about"><a href="#services" class="nav-link">Услуги</a></li>
-            <li class="work"><a href="#projects" class="nav-link">Work</a></li>
-            <li class="contact"><a href="#contact" class="nav-link">Contact</a></li>
-        </ul>
+
+  <header class="top">
+    <a class="logo brand" href="#">фёдор</a>
+    <nav id="menu">
+      <a href="#about">Обо мне</a>
+      <a href="#services">Услуги</a>
+      <a href="#works">Проекты</a>
+      <a href="#contact">Контакты</a>
+      <div class="nav-extra">
+        <a href="https://github.com/Prozzaikk">GitHub</a>
+        <a href="https://instagram.com/prozzaikk">Instagram</a>
+      </div>
     </nav>
+    <div class="social">
+      <a href="https://github.com/Prozzaikk">GitHub</a>
+      <a href="https://instagram.com/prozzaikk">Instagram</a>
+      <button id="theme-toggle" type="button" aria-label="Переключить тему">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>
+        </svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>
+        </svg>
+      </button>
 
-    <section class="page-section flex" id="welcome-section">
-        <h1 class="header">Hey, I am Fyodor</h1>
-        <p class="description" id="head-description">a system administrator</p>
-        <article id="about_me">
-            <p class="text">
-                Привет, я Фёдор, системный администратор из Казахстана. Занимаюсь Linux, сетями и ИТ-инфраструктурой сети из 30+ АЗС. Пишу на Go: разрабатываю систему мониторинга касс и оборудования. Работаю с PostgreSQL, Docker, CI/CD, Prometheus, Grafana и Zabbix. Помогаю бизнесу настроить сеть, серверы и автоматизацию так, чтобы всё работало и было понятно, что чинить при сбое.
-            </p>
-            <p class="text-title">Experience and Skills:</p>
-            <p class="text">
-                <strong class="text-subtitle">Programming Languages:</strong> Proficient in C++, providing me with a deep understanding of the language and the ability to develop and enhance code effectively.
+    </div>
+    <button id="burger" type="button" aria-label="Меню" aria-controls="menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
 
-                <strong class="text-subtitle">Web Development:</strong> Actively exploring frontend and backend development, aiming to create seamless user-server interactions.
+  <main>
 
-                <strong class="text-subtitle">Tools:</strong> Professionally use Git for version control and Kali Linux as my main development platform, considering the terminal as my primary development environment.
+    <section class="intro">
+        <svg class="blob orb" viewBox="-220 -190 440 380" aria-hidden="true">
+          <defs>
+            <radialGradient id="core" cx="35%" cy="30%" r="75%">
+              <stop offset="0" stop-color="#ffe3a3"/>
+              <stop offset=".3" stop-color="#ff7a2f"/>
+              <stop offset=".65" stop-color="#e01e55"/>
+              <stop offset="1" stop-color="#25175e"/>
+            </radialGradient>
+            <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#19d3e6"/>
+              <stop offset=".5" stop-color="#6b4cff"/>
+              <stop offset="1" stop-color="#ff7a2f"/>
+            </linearGradient>
+            <radialGradient id="glow">
+              <stop offset="0" stop-color="#e01e55" stop-opacity=".45"/>
+              <stop offset="1" stop-color="#e01e55" stop-opacity="0"/>
+            </radialGradient>
+            <!-- оставляет только нижнюю, переднюю половину орбиты -->
+            <clipPath id="front"><rect x="-220" y="0" width="440" height="220"/></clipPath>
 
-                <strong class="text-subtitle">Code Cleanliness:</strong> Committed to maintaining clean code structure and architecture, recognizing it as the foundation for successful projects.
-            </p>
-            <!-- <p class="text-title">Personal NFT Project:</p>
-            <p class="text">
-                Creation and promotion of tokens within my NFT community.
-                Development of educational materials and the establishment of a welcoming environment on the Discord server for the "Researchers" community.
-            </p> -->
-        </article>
+            <g id="o1">
+              <ellipse rx="190" ry="72" fill="none" stroke="url(#ring)" stroke-width="2.5"/>
+              <circle class="dot" r="8" fill="#19d3e6">
+                <animateMotion dur="14s" repeatCount="indefinite"
+                  path="M190,0 a190,72 0 1 1 -380,0 a190,72 0 1 1 380,0"/>
+              </circle>
+            </g>
+            <g id="o2">
+              <ellipse rx="165" ry="69" fill="none" stroke="url(#ring)" stroke-width="2.5"/>
+              <circle class="dot" r="8" fill="#ffb347">
+                <animateMotion dur="22s" repeatCount="indefinite"
+                  path="M-165,0 a165,69 0 1 1 330,0 a165,69 0 1 1 -330,0"/>
+              </circle>
+            </g>
+            <g id="o3">
+              <ellipse rx="155" ry="47" fill="none" stroke="url(#ring)" stroke-width="2.5"/>
+              <circle class="dot" r="8" fill="#a99bff">
+                <animateMotion dur="18s" repeatCount="indefinite"
+                  path="M0,47 a155,47 0 1 0 0,-94 a155,47 0 1 0 0,94"/>
+              </circle>
+            </g>
+          </defs>
+
+          <circle r="180" fill="url(#glow)"/>
+
+          <!-- задний слой -->
+          <use href="#o1" transform="rotate(-20)"/>
+          <use href="#o2" transform="rotate(40)"/>
+          <use href="#o3" transform="rotate(85)"/>
+
+          <!-- шар -->
+          <circle r="95" fill="url(#core)"/>
+
+          <!-- передний слой -->
+          <g transform="rotate(-20)"><use href="#o1" clip-path="url(#front)"/></g>
+          <g transform="rotate(40)"><use href="#o2" clip-path="url(#front)"/></g>
+          <g transform="rotate(85)"><use href="#o3" clip-path="url(#front)"/></g>
+        </svg>
+        <div class="intro-main">
+        <h1>Строю ИТ, которое не подводит</h1>
+        <p>Сети, серверы, сайты и автоматизация для бизнеса.</p>
+        <a class="btn pill" href="#contact">Начать работу</a>
+    </div>
+    <div class="intro-side">
+        <p class="label muted">Давайте работать вместе</p>
+        <h3>Расскажите о задаче: <a href="mailto:borichevf@gmail.com">borichevf@gmail.com</a></h3>
+        <p>С выездом и удалённо.</p>
+        <a href="tel:+77754448419">+7 (775) 444 84 19</a>
+        <a class="more" href="#works">Мои проекты ↗</a>
+    </div>
+    <ul class="tags">
+        <li>Сайты</li><li>Выезды</li><li>Боты</li><li>ИТ-аудит</li><li>Автоматизация</li>
+    </ul>
     </section>
+    <!--<section class="hero">
+      <h1>Настраиваю ИТ, чтобы бизнес не останавливался</h1>
+      <p>Сети, серверы, сайты и автоматизация. С выездом и удалённо.</p>
+      <a class="btn" href="#contact">Обсудить задачу</a>
+      <div class="ph hero-img"></div>
+    </section>-->
 
+    <section id="about" class="who">
+      <div class="who-side">
+        <p class="label">01 // Кто я</p>
+        <p class="mail">Давайте работать вместе!<br><a href="mailto:borichevf@gmail.com">borichevf@gmail.com</a></p>
+      </div>
+      <div>
+        <h2>ИТ, которое работает на ваш бизнес</h2>
+        <p>Системный администратор из Казахстана. Настраиваю сети и серверы, пишу на Go, автоматизирую рутину.</p>
+        <p class="big"><b>2+</b> года опыта<br>с Linux</p>
+      </div>
+      <ul class="stats">
+        <li><b>30+</b>АЗС в сети, которую обслуживаю</li>
+        <li><b>2</b>нефтебазы в инфраструктуре</li>
+        <li><b>6</b>направлений услуг</li>
+      </ul>
+    </section>
 
     <section id="services">
+      <p class="label">02 // Услуги</p>
+      <h2>Технологии для реальных задач</h2>
+      <div class="cols">
+        <article><span>▣</span><h3>Сайты</h3><p>UI/UX, вёрстка, запуск и базовое SEO.</p></article>
+        <article><span>⌂</span><h3>Выезды</h3><p>Роутеры, камеры, телефония, серверы.</p></article>
+        <article><span>✦</span><h3>Боты</h3><p>Заявки, уведомления и отчёты в Telegram.</p></article>
+        <article><span>✓</span><h3>Аудит</h3><p>Бэкапы, доступы, сеть и план исправлений.</p></article>
+        <article><span>≡</span><h3>Данные</h3><p>Чистка выгрузок и скрипты против рутины.</p></article>
+        <article><span>⛽</span><h3>АЗС</h3><p>Мониторинг касс и обмен с 1С. Начинаем с пилота.</p></article>
+      </div>
+    </section>
+
+    <section id="mission" class="mission">
+      <div class="ph mission-photo"></div>
+      <div>
+        <p class="label">03 // Моя цель</p>
+        <h2>Не просто чиню, а делаю так, чтобы работало</h2>
+        <p>Настраиваю инфраструктуру, пишу инструменты и убираю ручную работу там, где она мешает бизнесу.</p>
+        <p class="believe">Мои принципы:</p>
+        <ol class="values">
+          <li><div><h3>Результат по делу</h3><p>Решаю задачу, а не продаю лишнее</p></div></li>
+          <li><div><h3>Понятные решения</h3><p>Объясняю, что сделано и зачем</p></div></li>
+          <li><div><h3>Надёжная техника</h3><p>Бэкапы и мониторинг с самого начала</p></div></li>
+        </ol>
+        <a class="btn pill" href="#contact">Начать работу ↗</a>
+      </div>
+    </section>
+
+    <section id="works">
+      <div class="works-head">
+        <div><p class="label">04 // Проекты</p><h2>От идеи до запуска</h2></div>
+        <p>Есть задача?<br><a href="#contact">Давайте обсудим</a></p>
+      </div>
+      <div class="gallery">
+        <div>
+          <a class="card-work" href="#"><span class="ph short"></span><b>Lorem ipsum</b><small>Dolor sit</small></a>
+          <a class="card-work" href="#"><span class="ph tall"></span><b>Lorem ipsum</b><small>Dolor sit</small></a>
+        </div>
+        <div>
+          <a class="card-work" href="#"><span class="ph tall"></span><b>Lorem ipsum</b><small>Dolor sit</small></a>
+          <a class="card-work" href="#"><span class="ph short"></span><b>Lorem ipsum</b><small>Dolor sit</small></a>
+        </div>
+        <div>
+          <a class="card-work" href="#"><span class="ph short"></span><b>Lorem ipsum</b><small>Dolor sit</small></a>
+          <a class="card-work" href="#"><span class="ph tall"></span><b>Lorem ipsum</b><small>Dolor sit</small></a>
+        </div>
+      </div>
+      <p class="center"><a class="btn pill" href="https://github.com/Prozzaikk">Все проекты ↗</a></p>
+    </section>
+
+    <!--<section id="services">
       <h2>Услуги</h2>
-      <div class="services-grid">
-        <article class="card">
-          <h3>Сайты</h3>
-          <p>Делаю сайты под ключ: структура и UI/UX, вёрстка, домен, хостинг, SSL, формы заявок, аналитика, базовая SEO-настройка. Сайт будет открываться с телефона и быстро грузиться. Напишите, чем занимаетесь: предложу структуру и назову срок и цену до начала работ.</p>
-          <a href="https://wa.me/77754448419?text=Нужен%20выезд">Обсудить</a>
-        </article>
-        <!-- скопируй card для остальных услуг -->
-      </div>
-      <div class="services-grid">
-        <article class="card">
-          <h3>ИТ с выездом</h3>
-          <p>ИТ для малого бизнеса с выездом: роутеры и Wi-Fi (MikroTik), видеонаблюдение, IP-телефония, серверы, кассы и рабочие места, резервное копирование. Найду причину, почему «тормозит» или отваливается. Разово или на обслуживании. Напишите, что случилось и где вы находитесь.</p>
-          <a href="https://wa.me/77754448419?text=Нужен%20выезд">Обсудить</a>
-        </article>
-        <!-- скопируй card для остальных услуг -->
-      </div>
-      <div class="services-grid">
-        <article class="card">
-          <h3>Боты</h3>
-          <p>Telegram-боты для бизнеса: приём заявок, уведомления, отчёты, запись клиентов, связка с вашей базой или 1С. Опишите, что сейчас делаете вручную, и я предложу, что из этого отдать боту.</p>
-          <a href="https://wa.me/77754448419?text=Нужен%20выезд">Обсудить</a>
-        </article>
-        <!-- скопируй card для остальных услуг -->
-      </div>
-      <div class="services-grid">
-        <article class="card">
-          <h3>Аудит</h3>
-          <p>ИТ-аудит за фиксированную цену: бэкапы, доступы и пароли, сеть, серверы. Получите короткий отчёт: что может остановить работу, что исправить первым и сколько это стоит.</p>
-          <a href="https://wa.me/77754448419?text=Нужен%20выезд">Обсудить</a>
-        </article>
-        <!-- скопируй card для остальных услуг -->
-      </div>
-      <div class="services-grid">
-        <article class="card">
-          <h3>Данные</h3>
-          <p>Разберу и почищу данные: Excel, CSV, JSON, выгрузки из касс и баз. Уберу дубли и ошибки, объединю файлы, настрою скрипт, чтобы это не делать руками. Для оценки пришлите обезличенный пример</p>
-          <a href="https://wa.me/77754448419?text=Нужен%20выезд">Обсудить</a>
-        </article>
-        <!-- скопируй card для остальных услуг -->
-      </div>
-      <div class="services-grid">
-        <article class="card">
-          <h3>Автоматизация АЗС</h3>
-          <p>Автоматизация ИТ на АЗС: мониторинг касс и оборудования, оповещения о сбоях в Telegram, обмен данными с 1С, отчёты по станциям. Знаю инфраструктуру АЗС изнутри. Начнём с пилота на одной станции..</p>
-          <a href="https://wa.me/77754448419?text=Нужен%20выезд">Обсудить</a>
-        </article>
-        <!-- скопируй card для остальных услуг -->
-    </section>
+      <article class="service"><h3>Сайты</h3><p>Структура, UI/UX, вёрстка, запуск и базовое SEO.</p></article>
+      <article class="service"><h3>ИТ с выездом</h3><p>Роутеры, Wi-Fi, камеры, телефония, серверы и кассы.</p></article>
+      <article class="service"><h3>Telegram-боты</h3><p>Заявки, уведомления, отчёты и связка с вашей базой.</p></article>
+      <article class="service"><h3>ИТ-аудит</h3><p>Бэкапы, доступы, сеть и список того, что чинить первым.</p></article>
+      <article class="service"><h3>Данные</h3><p>Чистка Excel, CSV, JSON и скрипты против ручной работы.</p></article>
+      <article class="service"><h3>Автоматизация АЗС</h3><p>Мониторинг касс, оповещения, обмен с 1С. Начинаем с пилота.</p></article>
+    </section>-->
 
+    <!--<section id="works">
+      <h2>Работы</h2>
+      <div class="works">
+      <figure><div class="ph"></div><figcaption>Название проекта 1</figcaption></figure>
+      <figure><div class="ph"></div><figcaption>Название проекта 2</figcaption></figure>
+      <figure><div class="ph"></div><figcaption>Название проекта 3</figcaption></figure>
+      <figure><div class="ph"></div><figcaption>Название проекта 4</figcaption></figure>
+      </div>
+    </section>-->
 
-    <section class="page-section flex" id="projects">
-        <h2 class="header">These are some of my projects<hr></h2>
+    <!--<section id="about" class="about">
+      <div class="ph portrait"></div>
+      <div>
+        <h2>Обо мне</h2>
+        <p>
+            Архитектор информационных систем. Занимаюсь Linux, сетями и инфраструктурой сети из сети АЗС. Пишу на Go, работаю с PostgreSQL, Docker, CI/CD, Prometheus, Grafana и Zabbix.
+        </p>
+      </div>
+    </section>-->
+  </main>
+  <footer id="contact" class="foot">
+    <div class="cta">
+      <h2>Давайте сделаем что-то полезное вместе</h2>
+      <p class="cta-contacts">
+        <span>email: <a href="mailto:borichevf@gmail.com">borichevf@gmail.com</a></span>
+        <span>тел: <a href="tel:+77754448419">+7 (775) 444 84 19</a></span>
+      </p>
+      <a class="hello" href="https://wa.me/77754448419">Привет!</a>
+    </div>
 
-        <div class="projects-grid">
-            <a href="./projects/Survey-form/index.html" class="project project-tile" target="_blank">
-                <img src="./images/Survey_form.png" alt="Survey Form project" class="project-image">
-                <p class="project-title"><span class="code">< </span>Survey Form<span class="code"> /></span></p>
-            </a>
-            <a href="./projects/Tribute-Page/index.html" class="project project-tile" target="_blank">
-                <img src="./images/Tribute.png" alt="Tribute Page project" class="project-image">
-                <p class="project-title"><span class="code">< </span>Tribute Page<span class="code"> /></span></p>
-            </a>
-            <a href="./projects/Technical-Documentation-Page/index.html" class="project project-tile" target="_blank">
-                <img src="./images/Technical_documentation.png" alt="Technical Documentation Page project" class="project-image">
-                <p class="project-title"><span class="code">< </span>Technical Documentation Page<span class="code"> /></span></p>
-            </a>
-            <a href="./projects/Product-Landing-Page/index.html" class="project project-tile" target="_blank">
-                <img src="./images/Product_landing.png" alt="Product Landing Page project" class="project-image">
-                <p class="project-title"><span class="code">< </span>Product Landing Page<span class="code"> /></span></p>
-            </a>
-            <a href="https://instagram.com/matrix_nexus" class="project project-tile" target="_blank">
-                <img src="./images/Matrix_Nexus.png" alt="Matrix Nexus project" class="project-image">
-                <p class="project-title"><span class="code">$ </span>Matrix Nexus NFT Community<span class="code"> $</span></p>
-            </a>
+    <div class="foot-grid">
+      <div class="foot-links">
+        <a href="https://instagram.com/prozzaikk">Instagram</a>
+        <a href="https://github.com/Prozzaikk">GitHub</a>
+      </div>
+
+      <div class="foot-center">
+        <a class="foot-logo" href="#">фёдор</a>
+        <div class="foot-nav">
+          <a href="#about">Обо мне</a><a href="#services">Услуги</a>
+          <a href="#works">Проекты</a><a href="#contact">Контакты</a>
         </div>
-    </section>
+        <p>Опишите задачу, и я отвечу в WhatsApp</p>
+        <form action="https://wa.me/77754448419" method="get" target="_blank">
+          <input name="text" placeholder="Что нужно сделать?" aria-label="Ваша задача" required>
+          <button>Отправить</button>
+        </form>
+      </div>
 
-    <section class="page-section flex" id="contact">
-        <div class="contact-section-header">
-            <h1 class="header">Let's work together...</h1>
-            <p class="description">How do you take your coffee?</p>
-        </div>
-        <div class="contact-links">
-            <a href="https://telegram.org/prozzaikk" target="_blank" class="contact-icons"><i class="fa-brands fa-telegram"></i> Telegram</a>
-            <a href="https://instagram.com/prozzaikk" target="_blank" class="contact-icons"><i class="fa-brands fa-instagram"></i> Instagram</a>
-            <a href="https://wa.me/+77754448419" target="_blank" class="contact-icons"><i class="fa-brands fa-whatsapp"></i> Whatsapp</a>
-            <!--<a href="https://github.com/Prozzaikk" target="_blank" class="contact-icons" id="profile-link"><i class="fa-brands fa-github"></i> GitHub</a>-->
-            <!--<a href="tel:+7-775-444-84-19" target="_blank" class="contact-icons"><i class="fa-solid fa-mobile"></i> Call me</a>-->
-            <a href="mailto:borichevf@gmail.com" target="_blank" class="contact-icons"><i class="fa-solid fa-envelope"></i> Send a mail</a>
-        </div>
-    </section>
+      <a class="up" href="#" aria-label="Наверх">↑</a>
+    </div>
 
-    <footer class="flex" id="devBy">
-        <p><i class="fa-solid fa-laptop-code"></i> Designed and developed by przzkk (Fyodor Borichev)</p>
-    </footer>
+    <div class="foot-bottom"><span>© 2026 Фёдор Боричев</span><span>Все права защищены</span></div>
+  </footer>  <script>
+    const root = document.documentElement;
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', root.dataset.theme);
+    });
+    // пока пользователь не выбрал сам, следуем за системой
+    system.addEventListener('change', e => {
+      if (!localStorage.getItem('theme')) root.dataset.theme = e.matches ? 'dark' : 'light';
+    });
+  </script>
+  <script>
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('menu');
+
+    function setMenu(open) {
+      document.body.classList.toggle('menu-open', open);
+      burger.setAttribute('aria-expanded', open);
+    }
+
+    burger.addEventListener('click', () =>
+      setMenu(!document.body.classList.contains('menu-open')));
+    menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+    matchMedia('(min-width: 1025px)').addEventListener('change', () => setMenu(false));
+  </script>
 </body>
 </html>
