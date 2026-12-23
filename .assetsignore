@@ -1,0 +1,6 @@
+.git
+.vscode
+.wrangler
+node_modules
+wrangler.jsonc
+README.md
