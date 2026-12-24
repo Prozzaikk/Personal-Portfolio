@@ -233,6 +233,51 @@
         </p>
       </div>
     </section>-->
+
+    <section id="request" class="request">
+      <form id="lead" novalidate>
+        <h2>Обсудим ваш проект?</h2>
+        <p>Расскажите о задаче, и я свяжусь с вами.</p>
+
+        <fieldset>
+          <legend>Что вас интересует? <small>необязательно</small></legend>
+          <label><input type="radio" name="topic" value="Сайт"> Разработка сайта</label>
+          <label><input type="radio" name="topic" value="Серверы"> Серверы и инфраструктура</label>
+          <label><input type="radio" name="topic" value="Сети"> Сети и оборудование</label>
+          <label><input type="radio" name="topic" value="Боты"> Автоматизация и боты</label>
+          <label><input type="radio" name="topic" value="Аудит"> ИТ-аудит</label>
+          <label><input type="radio" name="topic" value="Другое"> Другая задача</label>
+        </fieldset>
+
+        <label class="field">Как к вам обращаться? *
+          <input name="name" maxlength="100" autocomplete="name" placeholder="Ваше имя">
+          <small class="err" data-for="name"></small>
+        </label>
+        <label class="field">Как с вами связаться? *
+          <input name="contact" maxlength="100" placeholder="Телефон, email или username">
+          <small class="err" data-for="contact"></small>
+        </label>
+        <label class="field">Кратко опишите задачу
+          <textarea name="text" maxlength="350" rows="3" placeholder="Что нужно сделать?"></textarea>
+          <small id="count">0 / 350</small>
+        </label>
+
+        <fieldset class="row">
+          <legend>Способ связи</legend>
+          <label><input type="radio" name="method" value="WhatsApp" checked> WhatsApp</label>
+          <label><input type="radio" name="method" value="Telegram"> Telegram</label>
+          <label><input type="radio" name="method" value="Email"> Email</label>
+        </fieldset>
+
+        <div class="trap" aria-hidden="true">
+          <input name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button class="btn pill">Отправить заявку</button>
+        <p id="status" role="status"></p>
+        <small>Отправляя форму, вы соглашаетесь на обработку данных для ответа на заявку.</small>
+      </form>
+    </section>
   </main>
   <footer id="contact" class="foot">
     <!--<div class="cta">
@@ -258,11 +303,12 @@
           <a href="#about">Обо мне</a><a href="#services">Услуги</a>
           <a href="#works">Спецификации</a><a href="#contact">Контакты</a>
         </div>
-        <p>Опишите задачу, и я отвечу в WhatsApp</p>
+        <a class="btn pill" href="#request">Оставить заявку</a>
+        <!--<p>Опишите задачу, и я отвечу в WhatsApp</p>
         <form action="https://wa.me/77754448419" method="get" target="_blank">
           <input name="text" placeholder="Что нужно сделать?" aria-label="Ваша задача" required>
           <button>Отправить</button>
-        </form>
+        </form>-->
       </div>
 
       <a class="up" href="#" aria-label="Наверх">↑</a>
@@ -295,5 +341,6 @@
     addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
     matchMedia('(min-width: 1025px)').addEventListener('change', () => setMenu(false));
   </script>
+  <script src="./js/form.js"></script>
 </body>
 </html>

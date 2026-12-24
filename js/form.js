@@ -1,0 +1,53 @@
+const form = document.getElementById('lead');
+const statusLine = document.getElementById('status');
+const button = form.querySelector('button');
+const opened = Date.now();
+
+function check(d) {
+  const errors = {};
+  const phone = /^\+?\d{10,15}$/.test(d.contact.replace(/[\s()-]/g, ''));
+  if (!/^\p{L}[\p{L} '’-]{1,99}$/u.test(d.name))
+    errors.name = 'Введите имя: минимум 2 буквы';
+  if (d.method === 'WhatsApp' && !phone)
+    errors.contact = 'Для WhatsApp нужен телефон, например +7 700 000 00 00';
+  if (d.method === 'Telegram' && !phone && !/^@?[a-z]\w{4,31}$/i.test(d.contact))
+    errors.contact = 'Укажите @username или телефон';
+  if (d.method === 'Email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.contact))
+    errors.contact = 'Проверьте email';
+  return errors;
+}
+
+form.addEventListener('input', () => {
+  document.getElementById('count').textContent = `${form.elements.text.value.length} / 350`;
+});
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(form));
+  d.name = d.name.trim();
+  d.contact = d.contact.trim();
+  d.elapsed = Date.now() - opened;
+
+  const errors = check(d);
+  for (const key of ['name', 'contact']) {
+    form.querySelector(`[data-for="${key}"]`).textContent = errors[key] || '';
+    form.elements[key].setAttribute('aria-invalid', Boolean(errors[key]));
+  }
+  if (Object.keys(errors).length) return;
+
+  button.disabled = true;
+  statusLine.textContent = 'Отправляю…';
+  try {
+    const r = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(d)
+    });
+    if (!r.ok) throw new Error(r.status);
+    form.reset();
+    statusLine.textContent = 'Спасибо! Заявка отправлена.';
+  } catch {
+    statusLine.textContent = 'Не получилось отправить. Напишите мне в WhatsApp.';
+  }
+  button.disabled = false;
+});
