@@ -37,6 +37,7 @@ form.addEventListener('submit', async e => {
   if (Object.keys(errors).length) return;
 
   button.disabled = true;
+  statusLine.classList.remove('error');
   statusLine.textContent = 'Отправляю…';
   try {
     const r = await fetch('/api/contact', {
@@ -49,8 +50,12 @@ form.addEventListener('submit', async e => {
     statusLine.textContent = '';
     modal.close();
     showToast();  } catch {
-    statusLine.textContent = 'Не получилось отправить. Напишите мне в WhatsApp.';
-  }
+      statusLine.classList.add('error');
+      statusLine.innerHTML = 'Не удалось отправить заявку. Попробуйте позже или свяжитесь со мной напрямую:' +
+        '<a class="wa-btn" href="https://wa.me/77754448419" target="_blank" rel="noopener">' +
+      'Написать в WhatsApp ↗</a>';
+      statusLine.scrollIntoView({ block: 'nearest' });
+    }
   button.disabled = false;
 });
 
