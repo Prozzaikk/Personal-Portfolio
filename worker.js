@@ -25,6 +25,18 @@ export default {
         contact.length > 100 || text.length > 350 || topic.length > 100)
       return new Response('Invalid data', { status: 400 });
 
+    const check = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        secret: env.TURNSTILE_SECRET,
+        response: get('cf-turnstile-response'),
+        remoteip: request.headers.get('CF-Connecting-IP')
+      })
+    });
+    const result = await check.json();
+    if (!result.success) return new Response('Captcha failed', { status: 403 });
+
     const r = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

@@ -35,6 +35,11 @@ form.addEventListener('submit', async e => {
     form.elements[key].setAttribute('aria-invalid', Boolean(errors[key]));
   }
   if (Object.keys(errors).length) return;
+  if (!d['cf-turnstile-response']) {
+    statusLine.classList.remove('error');
+    statusLine.textContent = 'Дождитесь проверки «Я не робот» и отправьте ещё раз.';
+    return;
+  }
 
   button.disabled = true;
   statusLine.classList.remove('error');
@@ -55,8 +60,10 @@ form.addEventListener('submit', async e => {
         '<a class="wa-btn" href="https://wa.me/77754448419" target="_blank" rel="noopener">' +
       'Написать в WhatsApp ↗</a>';
       statusLine.scrollIntoView({ block: 'nearest' });
-    }
+  }
+
   button.disabled = false;
+  if (window.turnstile) turnstile.reset(widgetId);
 });
 
 
@@ -93,3 +100,11 @@ toast.querySelector('button').addEventListener('click', () => {
   clearTimeout(toastTimer);
   toast.hidden = true;
 });
+
+let widgetId;
+
+document.querySelectorAll('a[href="#request"]').forEach(link =>
+  link.addEventListener('click', () => {
+    if (window.turnstile && widgetId === undefined)
+      widgetId = turnstile.render('#captcha', { sitekey: '0x4AAAAAAG-aSjOEmUMUv8iT' });
+  }));

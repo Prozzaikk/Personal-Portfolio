@@ -273,7 +273,7 @@
         <div class="trap" aria-hidden="true">
           <input name="website" tabindex="-1" autocomplete="off">
         </div>
-
+        <div id="captcha"></div>
         <button class="btn pill">Отправить заявку</button>
         <p id="status" role="status"></p>
         <small>Отправляя форму, вы соглашаетесь на обработку данных для ответа на заявку.</small>
@@ -342,6 +342,7 @@
     addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
     matchMedia('(min-width: 1025px)').addEventListener('change', () => setMenu(false));
   </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"></script>
   <script src="./js/form.js"></script>
 </body>
 </html>
