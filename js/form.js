@@ -46,8 +46,9 @@ form.addEventListener('submit', async e => {
     });
     if (!r.ok) throw new Error(r.status);
     form.reset();
-    statusLine.textContent = 'Спасибо! Заявка отправлена.';
-  } catch {
+    statusLine.textContent = '';
+    modal.close();
+    showToast();  } catch {
     statusLine.textContent = 'Не получилось отправить. Напишите мне в WhatsApp.';
   }
   button.disabled = false;
@@ -71,4 +72,19 @@ modal.addEventListener('click', e => { if (e.target === modal) modal.close(); })
 // чтобы после отправки счётчик снова показывал 0
 form.addEventListener('reset', () => {
   document.getElementById('count').textContent = '0 / 350';
+});
+
+
+const toast = document.getElementById('toast');
+let toastTimer;
+
+function showToast() {
+  clearTimeout(toastTimer);
+  toast.hidden = false;
+  toastTimer = setTimeout(() => toast.hidden = true, 5000);
+}
+
+toast.querySelector('button').addEventListener('click', () => {
+  clearTimeout(toastTimer);
+  toast.hidden = true;
 });

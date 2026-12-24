@@ -253,3 +253,11 @@ dialog.request::backdrop { background: #000a; backdrop-filter: blur(4px); }
 dialog.request form { border: 0; }
 .request .close { position: absolute; top: .75rem; right: 1rem; background: none; border: 0; color: inherit; font-size: 2rem; line-height: 1; cursor: pointer; }
 body:has(dialog[open]) { overflow: hidden; }
+
+
+.toast { position: fixed; z-index: 50; top: calc(1rem + env(safe-area-inset-top, 0px)); left: 50%; translate: -50%;
+  width: min(480px, calc(100% - 2rem)); display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem 1.25rem; border-radius: 12px; background: #15803d; color: #fff; font-weight: 600;
+  box-shadow: 0 8px 30px #0006; }
+.toast[hidden] { display: none; }
+.toast button { background: none; border: 0; color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; }
