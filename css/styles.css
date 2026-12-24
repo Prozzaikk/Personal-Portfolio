@@ -245,3 +245,11 @@ img.mission-photo { height: auto; object-fit: cover; object-position: center; }
 .request button { border: 0; font: 600 1rem Onest, sans-serif; cursor: pointer; }
 .request button:disabled { opacity: .5; }
 .trap { position: absolute; left: -9999px; }
+
+
+dialog.request { margin: auto; padding: 0; border: 0; border-radius: 16px; background: var(--bg); color: var(--ink);
+  width: min(640px, calc(100% - 2rem)); max-height: 90dvh; overflow-y: auto; }
+dialog.request::backdrop { background: #000a; backdrop-filter: blur(4px); }
+dialog.request form { border: 0; }
+.request .close { position: absolute; top: .75rem; right: 1rem; background: none; border: 0; color: inherit; font-size: 2rem; line-height: 1; cursor: pointer; }
+body:has(dialog[open]) { overflow: hidden; }

@@ -1,6 +1,7 @@
 const form = document.getElementById('lead');
 const statusLine = document.getElementById('status');
-const button = form.querySelector('button');
+// const button = form.querySelector('button');
+const button = form.querySelector('button.btn');
 const opened = Date.now();
 
 function check(d) {
@@ -50,4 +51,24 @@ form.addEventListener('submit', async e => {
     statusLine.textContent = 'Не получилось отправить. Напишите мне в WhatsApp.';
   }
   button.disabled = false;
+});
+
+
+const modal = document.getElementById('request');
+
+document.querySelectorAll('a[href="#request"]').forEach(link =>
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    statusLine.textContent = '';
+    modal.showModal();
+  }));
+
+modal.querySelector('.close').addEventListener('click', () => modal.close());
+
+// клик по затемнённому фону
+modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+// чтобы после отправки счётчик снова показывал 0
+form.addEventListener('reset', () => {
+  document.getElementById('count').textContent = '0 / 350';
 });
